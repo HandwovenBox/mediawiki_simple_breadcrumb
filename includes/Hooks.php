@@ -313,7 +313,7 @@ class Hooks {
 	 * @param array $pagedata Array with keys 'title', 'alias', 'parentTitle', and 'link'.
 	 */
 	public static function saveToBreadcrumbCache( $pagedata ) {
-		$dbw = wfGetDB( DB_PRIMARY );
+		$dbw = MediaWikiServices::getInstance()->getConnectionProvider()->getPrimaryDatabase();
 		$tableName = $dbw->tableName( 'simple_breadcrumb_cache' );
 		$dbw->upsert(
 			$tableName,
@@ -341,7 +341,7 @@ class Hooks {
 	 */
 	public static function loadFromBreadcrumbCache( $pageTitle ) {
 		$db = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY );
-		$tableName = $db->tableName( 'simple_breadcrumb_cache' );
+		$tableName = 'simple_breadcrumb_cache';
 
 		$row = $db->selectRow(
 			$tableName,
